@@ -9,3 +9,4 @@ It is targeted capability of different domains to run concurrently different fir
 From our previous experience it is clear that complexity and predictability of a coprocessor externally issued context switching process defines the accuracy of the coproc scheduling and resources allocation for domains as well as 
 
 Another target is having no changes in coproc firmware running by domains. This target could be compromised for implementations supported coprocs which are not designed for externally issued context switching and correspondent support would be introduced into the firmware.
+
