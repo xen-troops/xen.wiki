@@ -16,6 +16,8 @@ Interrupts from coproc should be effectively delivered to the domain which conte
 
 It is assumed that the coproc has an iommu associated or correspondent system level iommu (i.e. arm smmu) owned by hypervisor controls coproc memory access. In case of only having coproc associated iommu hypervisor is also responsible to handle that iommu setup (i.e. in a way of iomem access emulation).
 
+The coproc framework should provide an interface for implementation and integration of schedulers with different scheduling algorithms.
+
 **coproc PRMC (who does, how to handle domains PRCM operations)?**
 
 
