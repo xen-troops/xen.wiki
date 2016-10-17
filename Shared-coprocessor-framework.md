@@ -4,7 +4,7 @@ Ideas and notes would be here.
 
 The main idea of the coprocessor sharing is to let different domains use coprocessor resources concurrently and independently within some time share. 
 
-It is targeted capability of different domains to run concurrently different firmware on the coproc. This target implies that there is a way to switch coproc execution context externally from the main CPU which is running a Hypervisor.
+It is targeted capability of different domains to run concurrently different firmware on the coproc. This target implies that there is a way to switch coproc execution context externally from the main CPU which is running a hypervisor.
 
 From our previous experience it is clear that complexity and predictability of a coprocessor externally issued context switching process defines the accuracy of the coproc scheduling and resources allocation for domains as well as scheduling overhead.
 
@@ -14,11 +14,7 @@ Due to the fact that some domain assigned a vcoproc could access coproc when it 
 
 Interrupts from coproc should be effectively delivered to the domain which context is being running at the moment of the interrupt.
 
-It is assumed that the coproc has an iommu associated or correspondent system level iommu (i.e. arm smmu) owned by hypervisor controls coproc memory access. In case of only having coproc associated iommu hypervisor is also responsible to handle that iommu setup.
-
- 
-
-
+It is assumed that the coproc has an iommu associated or correspondent system level iommu (i.e. arm smmu) owned by hypervisor controls coproc memory access. In case of only having coproc associated iommu hypervisor is also responsible to handle that iommu setup (i.e. in a way of iomem access emulation).
 
 **coproc PRMC (who does, how to handle domains PRCM operations)?**
 
