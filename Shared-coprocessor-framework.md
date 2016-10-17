@@ -20,7 +20,7 @@ The coproc framework should provide an interface for implementation and integrat
 
 **coproc PRMC (who does, how to handle domains PRCM operations)?**
 
-
-
+* [[Shared coprocessor framework requirements|Shared coprocessor framework requirements]]
+* [[Shared coprocessor framework design|Shared coprocessor framework design]]
 
 
