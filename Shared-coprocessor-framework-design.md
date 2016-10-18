@@ -1,0 +1,42 @@
+# Design overview (high level design)
+
+The Shared coprocessor framework will be implemented as a part of the XEN hypervisor. The framework design and development will be based on master branch not earlier than 4.8.0-rc2 targeting upstreaming before XEN 4.9 release.
+Following are 
+
+## Coprocessors resources sharing mechanism
+The coprocessor resources sharing will be done in a way of switching context (per domain instance of firmware running) on the coprocessor issued by the main processor. It is done by a hypervisor running on the main cpu and aware about domains, their capabilities and needs. 
+
+The hypervisor is aware about coprocessors to be shared. For each shared coprocessor there are: an assigned timer, scheduler and per-domain vcoproc instances list. 
+
+Due to the fact that some domain assigned a vcoproc could access coproc when it is running another domain context, hypervisor should implement iomem access emulation for domains which are not provided coproc at the moment of access.
+
+While the context switching is coprocessor and SoC specific procedure, the framework would not encapsulate such procedure, but provides interface to register per-coprocessor (platform) implementation of context switching procedure.
+
+## 
+
+## System startup configuration
+The compilation time configuration will provide separate config for the shared coprocessor framework support, configs enabling scheduling algorithms, configs enabling support of the coprocessor platform support.
+
+The system startup configuration will be described in the system device tree in the xen "choosen" node. The configuration should at least describe which coprocessors within the system will be shared to the domains, a scheduling algorithm assigned to each shared coprocessor, and an identificator of this particular coprocessor instance. Hypervisor will read correspondent nodes and configure the coprocessor framework with platform implementations on startup. 
+
+
+## Domain startup configuration
+In a domain configuration file it will be specified which particular instance of the coprocessor should be shared to this domain.
+
+The shared coprocessor domain configuration should be read by tools/xen and on domain creation a vcoproc should be created and assigned to vcoproc instances list of the particular coprocessor.
+
+Starting from here it is assumed that vcoproc is ready to be scheduled as soon as domain starts using it.
+
+In case of failure of vcoproc creation, the domain creation should be aborted.
+
+## Runtime configuration of scheduling algorithm per instance of shared coprocessor
+There will be a initial domain tool implemented which will provide an CLI for runtime monitoring of shared coprocessors instances available, per-domain/per-coproc instance list of vcoproc and runtime setup of the scheduler per each coprocessor instance.
+
+## Integration of different coprocessor support implementation
+
+## Integration different scheduling algorithms implementation
+
+
+
+
+
