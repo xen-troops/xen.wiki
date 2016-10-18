@@ -10,7 +10,7 @@ From our previous experience it is clear that complexity and predictability of a
 
 Another target is having no changes in coproc firmware and drivers running by domains. This target could be compromised for implementations supported coprocs which are not designed for externally issued context switching and correspondent support would be introduced into the firmware and the driver.
 
-Due to the fact that some domain assigned a vcoproc could access coproc when it is running another domain context, hypervisor should implement iomem access emulation for domains which are not provided coproc at the moment of access.
+
 
 Interrupts from coproc should be effectively delivered to the domain which context is being running at the moment of the interrupt.
 
