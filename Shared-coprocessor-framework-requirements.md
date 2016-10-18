@@ -3,7 +3,7 @@
 # Requirements
 ## Functional
 The framework shall:
-* implement a coprocessor resources sharing between different domains
+* provide a coprocessor resources sharing between different domains
 * support number of coprocessor instances in runtime
 * support configurable on system startup shareable coprocessors configuration (number of instances, type of instances, scheduling algorithm per coprocessor instance, etc)
 * support configurable on domain startup list of coprocessors shared to this particular domain
