@@ -10,9 +10,9 @@ The framework shall:
 * support runtime configuration of scheduling algorithm per instance of shared coprocessor
 
 ## Non-functional
-The framework will provide:
-* an interface to integrate different coprocessor support implementation
-* an interface to integrate different scheduling algorithms implementation
+* The framework will provide an interface to integrate different coprocessor support implementation
+* The framework will provide an interface to integrate different scheduling algorithms implementation
+* (Optional) The coprocessor firmware and drivers should not be changed in order to support the sharing.
 
 ## Operation environment
 * XEN 4.8+
