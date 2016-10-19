@@ -40,7 +40,7 @@ The coprocessor platform specific implementations will provide:
 * domain create/destroy hooks
 * context switch hooks (coprocessor start, stop, context load/save)
 * iomem handler(s)
-* interrupt handler
+* interrupt handler(s)
 
 ## Integration of different scheduling algorithms implementation
 There are number of possible coprocessor sharing scenarios with different needs of coprocessor resources allocation for different domains. Within current design the coprocessor resource allocation to domains is a matter of scheduling algorithm and its configuration. The framework will use the scheduling algorithm to determine if context switching should be done and what is the next vcoproc to be ran on coprocessor.
