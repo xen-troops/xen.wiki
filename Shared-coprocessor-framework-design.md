@@ -1,4 +1,4 @@
-# Design overview (high level design)
+# High level design
 
 The Shared coprocessor framework will be implemented as a part of the XEN hypervisor. The framework design and development will be based on master branch not earlier than 4.8.0-rc2 targeting upstreaming before XEN 4.9 release.
 
