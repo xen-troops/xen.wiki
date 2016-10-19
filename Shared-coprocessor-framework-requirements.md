@@ -3,7 +3,7 @@
 # Requirements
 ## Functional
 The framework shall:
-* provide a coprocessor resources sharing between different domains
+* [provide a coprocessor resources sharing between different domains](https://github.com/xen-troops/xen/wiki/Shared-coprocessor-framework-design#coprocessors-resources-sharing-mechanism)
 * support a number of coprocessor instances shared between domains in runtime
 * support configurable on system startup shareable coprocessors configuration (number of instances, type of instances, scheduling algorithm per coprocessor instance, etc)
 * support configurable on domain startup list of coprocessors shared to this particular domain
