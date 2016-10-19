@@ -11,6 +11,8 @@ The hypervisor is aware about coprocessors to be shared. For each shared coproce
 
 Due to the fact that some domain assigned a vcoproc could access coproc when it is running another domain context, hypervisor will implement iomem access emulation for domains which are not provided coproc at the moment of access.
 
+Interrupts from coprocessor will be effectively delivered to the domain which vcoproc context is being running at the moment of the interrupt.
+
 While the context switching is coprocessor and SoC specific procedure, the framework would not encapsulate such procedure, but provides interface to register platform implementation of context switching procedure.
 
 ## Support a number of coprocessor instances shared between domains in runtime
@@ -21,13 +23,10 @@ The compilation time configuration will provide separate config for the shared c
 
 The system startup configuration will be described in the system device tree in the xen "choosen" node. The configuration should at least describe which coprocessors within the system will be shared to the domains, a scheduling algorithm assigned to each shared coprocessor, and an identificator of this particular coprocessor instance. Hypervisor will read correspondent nodes and configure the coprocessor framework with platform implementations on startup. 
 
-
 ## Domain startup configuration
 In a domain configuration file it will be specified which particular instance of the coprocessor should be shared to this domain.
 
-The shared coprocessor domain configuration should be read by tools/xen and on domain creation a vcoproc should be created and assigned to vcoproc instances list of the particular coprocessor.
-
-Starting from here it is assumed that vcoproc is ready to be scheduled as soon as domain starts using it.
+The shared coprocessor domain configuration should be read by tools/xen and on domain creation a vcoproc should be created and assigned to vcoproc instances list of the particular coprocessor. Starting from here it is assumed that vcoproc is ready to be scheduled as soon as domain starts using it.
 
 In case of failure of vcoproc creation, the domain creation should be aborted.
 
