@@ -1,7 +1,8 @@
 # Design overview (high level design)
 
 The Shared coprocessor framework will be implemented as a part of the XEN hypervisor. The framework design and development will be based on master branch not earlier than 4.8.0-rc2 targeting upstreaming before XEN 4.9 release.
-Following are 
+
+Following are described design overview addressing requirements:
 
 ## Coprocessors resources sharing mechanism
 The coprocessor resources sharing will be done in a way of switching context (per domain instance of firmware running) on the coprocessor issued by the main processor. It is done by a hypervisor running on the main cpu and aware about domains, their capabilities and needs. 
@@ -30,13 +31,25 @@ Starting from here it is assumed that vcoproc is ready to be scheduled as soon a
 In case of failure of vcoproc creation, the domain creation should be aborted.
 
 ## Runtime configuration of scheduling algorithm per instance of shared coprocessor
-There will be a initial domain tool implemented which will provide an CLI for runtime monitoring of shared coprocessors instances available, per-domain/per-coproc instance list of vcoproc and runtime setup of the scheduler per each coprocessor instance.
+There will be a initial domain tool implemented which will provide a CLI for runtime monitoring of shared coprocessors instances available, per-domain/per-coproc instance list of vcoproc and runtime setup of the scheduler per each coprocessor instance.
 
 ## Integration of different coprocessor support implementation
+The coprocessor sharing framework is a platform independent entity which implements generic flows and actions. It does need platform specific hooks which implement exact coprocessor management operations.
+The coprocessor platform specific implementations will provide:
+* domain create/destroy hooks
+* context switch hooks (coprocessor start, stop, context load/save)
+* iomem handler(s)
+* interrupt handler
 
-## Integration different scheduling algorithms implementation
+## Integration of different scheduling algorithms implementation
+There are number of possible coprocessor sharing scenarios with different needs of coprocessor resources allocation for different domains. Within current design the coprocessor resource allocation to domains is a matter of scheduling algorithm and its configuration. The framework will use the scheduling algorithm to determine if context switching should be done and what is the next vcoproc to be ran on coprocessor.
 
+The algorithm impelementation will provide:
+* initialization/deinitialization hooks
+* scheduling operations hooks
 
+## (Optional) The coprocessor firmware and drivers should not be changed in order to support the sharing.
+This requirement could be compromised for implementations which supported coprocessors not designed for externally issued context switching. The correspondent support would be introduced into the firmware and the driver of such coprocessor.
 
 
 
