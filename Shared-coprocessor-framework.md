@@ -9,6 +9,6 @@ It is targeted capability of different domains to run concurrently different fir
 
 From our previous experience it is clear that complexity and predictability of a coprocessor externally issued context switching process defines the accuracy of the coproc scheduling and resources allocation for domains as well as scheduling overhead.
 
-**coproc PRMC (who does, how to handle domains PRCM operations)?**
+How should we perform coprocessor PRCM (who does, how to handle domains PRCM operations, etc)?
 
 
