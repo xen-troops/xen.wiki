@@ -9,11 +9,12 @@ The coprocessor resources sharing will be done in a way of switching context (pe
 
 The hypervisor is aware about coprocessors to be shared. For each shared coprocessor there are: an assigned timer, scheduler and per-domain vcoproc instances list. 
 
-Due to the fact that some domain assigned a vcoproc could access coproc when it is running another domain context, hypervisor should implement iomem access emulation for domains which are not provided coproc at the moment of access.
+Due to the fact that some domain assigned a vcoproc could access coproc when it is running another domain context, hypervisor will implement iomem access emulation for domains which are not provided coproc at the moment of access.
 
-While the context switching is coprocessor and SoC specific procedure, the framework would not encapsulate such procedure, but provides interface to register per-coprocessor (platform) implementation of context switching procedure.
+While the context switching is coprocessor and SoC specific procedure, the framework would not encapsulate such procedure, but provides interface to register platform implementation of context switching procedure.
 
-## 
+## Support a number of coprocessor instances shared between domains in runtime
+The coprocessor framework will have a list of coprocessors available for sharing during system runtime. Any running domain could be using none, one or several shared coprocessors.
 
 ## System startup configuration
 The compilation time configuration will provide separate config for the shared coprocessor framework support, configs enabling scheduling algorithms, configs enabling support of the coprocessor platform support.
