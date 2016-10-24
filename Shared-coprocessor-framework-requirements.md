@@ -18,5 +18,6 @@ The framework shall:
 
 ## Operation environment
 * XEN 4.8+
-* ARM based SOC
+
 ## Assumptions and dependencies
+* MMU-enabled SoC with MMU-protected coprocessor(s)
