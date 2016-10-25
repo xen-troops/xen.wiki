@@ -15,7 +15,7 @@ Interrupts from coprocessor will be effectively delivered to the domain which vc
 
 While the context switching is coprocessor and SoC specific procedure, the framework would not encapsulate such procedure, but provides interface to register platform implementation of context switching procedure.
 
-It is assumed that the coprocessor has an iommu associated or correspondent system level iommu (i.e. arm smmu) owned by hypervisor. The iommu setup is also platform specific code and part of context switching.
+It is assumed that the coprocessor has an iommu associated or corresponding system level iommu (i.e. arm smmu) owned by hypervisor. The iommu setup is also platform specific code and part of context switching.
 
 In case of only having coprocessor associated iommu, platform code is also responsible to handle that iommu setup (i.e. in a way of iomem access emulation).
 
@@ -25,7 +25,7 @@ The coprocessor framework will have a list of coprocessors available for sharing
 ## System startup configuration
 The compilation time configuration will provide separate config for the shared coprocessor framework support, configs enabling scheduling algorithms, configs enabling support of the coprocessor platform support.
 
-The system startup configuration will be described in the system device tree in the xen "choosen" node. The configuration should at least describe which coprocessors within the system will be shared to the domains, a scheduling algorithm assigned to each shared coprocessor, and an identificator of this particular coprocessor instance. Hypervisor will read correspondent nodes and configure the coprocessor framework with platform implementations on startup. 
+The system startup configuration will be described in the system device tree in the xen "choosen" node. The configuration should at least describe which coprocessors within the system will be shared to the domains, a scheduling algorithm assigned to each shared coprocessor, and an identificator of this particular coprocessor instance. Hypervisor will read corresponding nodes and configure the coprocessor framework with platform implementations on startup. 
 
 ## Domain startup configuration
 In a domain configuration file it will be specified which particular instance of the coprocessor should be shared to this domain.
@@ -53,7 +53,7 @@ The algorithm impelementation will provide:
 * scheduling operations hooks
 
 ## (Optional) The coprocessor firmware and drivers should not be changed in order to support the sharing.
-This requirement could be compromised for implementations which supported coprocessors not designed for externally issued context switching. The correspondent support would be introduced into the firmware and the driver of such coprocessor.
+This requirement could be compromised for implementations which support coprocessors not designed for externally issued context switching. Such context switch function support would be introduced into the firmware and the driver of the coprocessor.
 
 
 
