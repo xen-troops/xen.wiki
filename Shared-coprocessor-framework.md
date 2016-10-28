@@ -2,6 +2,9 @@ The main idea of the coprocessor sharing is to let different domains use coproce
 
 It is targeted capability of different domains to run concurrently different firmware on the coproc. This target implies that there is a way to switch coproc execution context externally from the main CPU which is running a hypervisor.
 
+SOME HEADER
+===========
+
 Сomplexity and predictability of a coprocessor externally issued context switching process defines the accuracy of the coproc scheduling and resources allocation for domains as well as scheduling overhead.
 
 # [[Shared coprocessor framework requirements|Shared coprocessor framework requirements]]
