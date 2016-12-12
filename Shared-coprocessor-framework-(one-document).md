@@ -5,9 +5,10 @@ The main idea of the coprocessor sharing is to let different domains use
 coprocessor concurrently and independently within some time share. 
 
 It is targeted capability of different domains to run concurrently different
-firmware on the coproc. This target implies that there is a way to switch
-coproc execution context externally from the main CPU which is running a
-hypervisor.
+firmware on the coproc. In other words, different domains in their time slice
+could run different versions of firmware on the same coprocessor. This target
+implies that there is a way to switch coproc execution context externally
+from the main CPU, which is running a hypervisor.
 
 Сomplexity and predictability of a coprocessor externally issued context
 switching process defines the accuracy of the coproc scheduling and resources
@@ -19,11 +20,11 @@ Shared coprocessor framework requirements
 Functional
 ----------
 The framework shall:
-* provide a coprocessor resources sharing between different domains
+* provide sharing of coprocessor resources between different domains
 * support a number of coprocessor instances shared between domains in runtime
 * support configurable on system startup shareable coprocessors configuration
   (number of instances, type of instances, scheduling algorithm per
-  coprocessor instance, etc)
+  coprocessor instance, etc). 
 * support configurable on domain startup list of coprocessors shared to this
   particular domain
 * support runtime configuration of scheduling algorithm per instance of shared 
@@ -104,6 +105,8 @@ Support a number of coprocessor instances shared between domains in runtime
 The coprocessor framework will have a list of coprocessors available for
 sharing during system runtime. Any running domain could be using none, one or
 several shared coprocessors.
+XEN tools will be extended with functionality to query the information about
+coprocessors available in the system, vcoproc assignation to domains, etc.
 
 System startup configuration
 ----------------------------
@@ -137,10 +140,8 @@ Runtime configuration of scheduling algorithm per instance of shared
 coprocessor
 -----------
 
-There will be a initial domain tool implemented which will provide a CLI for
-runtime monitoring of shared coprocessors instances available, per-domain/
-per-coproc instance list of vcoproc and runtime setup of the scheduler per
-each coprocessor instance.
+XEN tools will be extended with functionality for runtime setup of the 
+scheduler options per each coprocessor instance.
 
 Integration of different coprocessor support implementation
 -----------------------------------------------------------
