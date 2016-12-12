@@ -24,7 +24,7 @@ The framework shall:
 * support a number of coprocessor instances shared between domains in runtime
 * support configurable on system startup shareable coprocessors configuration
   (number of instances, type of instances, scheduling algorithm per
-  coprocessor instance, etc). 
+  coprocessor instance, etc) 
 * support configurable on domain startup list of coprocessors shared to this
   particular domain
 * support runtime configuration of scheduling algorithm per instance of shared 
