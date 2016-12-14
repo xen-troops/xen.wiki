@@ -20,8 +20,9 @@ Following are described design details and interfaces of each major part:
 1. Generic coprocessor support code
 --------------------------------
 Generic coprocessor support code is placed in files:
-     xen/arch/arm/coproc.c
-     xen/arch/arm/coproc.h
+
+     xen/arch/arm/coproc/coproc.c
+     xen/arch/arm/coproc/coproc.h
 
 This code does implements different initialization/deinitialization functions and generic context switching logic. 
 
@@ -69,8 +70,8 @@ This function deinitializes a per-domain vcoproc infrastructure.
 2. Generic coprocessor scheduling code
 --------------------------------------
 Generic coprocessor scheduling code is placed in files:
-     xen/arch/arm/schedule.c
-     xen/arch/arm/schedule.h
+     xen/arch/arm/coproc/schedule.c
+     xen/arch/arm/coproc/schedule.h
 
 This code does implements generic scheduler initialization and provides scheduling operations both for the generic support and platform specific code.
 
@@ -119,8 +120,8 @@ This function takes a virtual coprocessor from the running state to the ready to
 -----------------------
 Platform common code is placed in files:
 
-     xen/arch/arm/plat/common.c
-     xen/arch/arm/plat/common.h
+     xen/arch/arm/coproc/plat/common.c
+     xen/arch/arm/coproc/plat/common.h
 
 The common platform code provides variety of helpers for the platform code.
 
