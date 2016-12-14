@@ -118,6 +118,7 @@ This function takes a virtual coprocessor from the running state to the ready to
 3. Platform common code
 -----------------------
 Platform common code is placed in files:
+
      xen/arch/arm/plat/common.c
      xen/arch/arm/plat/common.h
 
