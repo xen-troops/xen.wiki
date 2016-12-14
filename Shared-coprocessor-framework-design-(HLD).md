@@ -41,7 +41,7 @@ This enum describes states of the virtual coprocessor. These states are changed 
 This structure describes a virtual coprocessor which is an instantiation of a some coprocessor for a particular domain. Virtual coprocessor is per domain and per coproc unique. It is assigned to a per domain list as a domain resource. Also it is assigned to a per coprocessor list of the virtual coprocessors scheduled on a physical coprosessor.
 
     void coproc_init(void);
-This is a shared coprocessor framework initialization function.
+This is a shared coprocessor framework initialization function. This function parse device tree and register in a framework any coprocessor marked as `xen,coproc`, initializes those coprocessors platform code and required schedulers.
 
     int coproc_register(struct coproc_device *);
 
@@ -131,7 +131,13 @@ The common platform code provides variety of helpers for the platform code.
 Shared coprocessor framework integration
 ========================================
 
+Shared coprocessor framework is initialized in a `start_xen()` function right after IOMMU setup.
 
+`struct arch_domain {}` is extended with a list of virtual coprocessors assigned to the domain.
+
+Domain specific framework configuration is done in a `arch_domain_create()` function.
+
+It is introduced a XEN_DOMCTL_attach_coproc domain management operation which is used on guest domain creation to share a coprocessor to the domain.
 
 Shared coprocessor framework compilation time configuration
 ===========================================================
@@ -165,9 +171,9 @@ to the ARM passthrough configuration - with a partial device tree and additional
 
 Configuring scheduler
 ---------------------
-Each shared coprocessor should be assigned a default scheduler on the system boot using device tree in a way **_TBD_**.
+Each shared coprocessor should be assigned a default scheduler on the system boot using device tree in **_TBD_** way.
 
-During system operation each shared coprocessor scheduler should be configurable using tool **_TDB_**
+During system operation each shared coprocessor scheduler should be configurable using **_TDB_** tool.
 
 
 
