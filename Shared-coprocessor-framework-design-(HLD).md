@@ -135,7 +135,9 @@ Shared coprocessor framework integration
 
 Shared coprocessor framework compilation time configuration
 ===========================================================
+XEN hypervisor shared coprocessor framework support compilation is enabled with CONFIG_HAS_COPROC option.
 
+XEN tools shared coprocessor framework support compilation is enabled with **_TBD_** option.
 
 Device tree bindings
 ====================
