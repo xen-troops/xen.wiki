@@ -68,7 +68,7 @@ This function deinitializes a per-domain vcoproc infrastructure.
 
 2. Generic coprocessor scheduling code
 --------------------------------------
-Generic coprocessor support code is placed in files:
+Generic coprocessor scheduling code is placed in files:
      xen/arch/arm/schedule.c
      xen/arch/arm/schedule.h
 
@@ -78,7 +78,7 @@ The code does exposes following interface:
 
     struct vcoproc_task_slice { ... }
 
-This structure presents the decision taken by the scheduling algorithm.
+This structure presents the decision taken by the scheduling algorithm in terms of the next vcoproc to be scheduled in and time slice to reschedule by timer.
 
     struct vcoproc_schedule_data { ... }
 
@@ -89,59 +89,87 @@ This structure presents the generic scheduling data per each coproc.
 This structure presents the particular scheduling algorithm with its operations and data. Generic scheduling code uses those operations in order to initialize/deinitialize algorithm, acquire a scheduling decision from it or provide it an information about a virtual coprocessor(s) state changes.
 
     struct vcoproc_scheduler *vcoproc_scheduler_init(struct coproc_device *);
-This function **__TBD__**
+This function initializes a specified scheduler and associates it to a coprocessor.
 
     int vcoproc_scheduler_vcoproc_init(struct vcoproc_scheduler *,
                                        struct vcoproc_instance *);
+This function initializes a virtual coprocessor scheduler specific data.
 
     int vcoproc_scheduler_vcoproc_destroy(struct vcoproc_scheduler *,
                                           struct vcoproc_instance *);
+This function deinitializes a virtual coprocessor scheduler specific data.
 
     void vcoproc_schedule(struct vcoproc_scheduler *);
+This function is a generic scheduling interface which is used in case someone needs to reschedule virtual coprocessors queue on some physical coprocessor.
 
     void vcoproc_sheduler_vcoproc_wake(struct vcoproc_scheduler *,
                                        struct vcoproc_instance *);
+This function takes a virtual coprocessor to the ready to be scheduled or running state. 
+
 
     void vcoproc_sheduler_vcoproc_sleep(struct vcoproc_scheduler *,
                                         struct vcoproc_instance *);
+This function takes a virtual coprosessor to the state it is not running or ready to be scheduled.
 
     void vcoproc_sheduler_vcoproc_yield(struct vcoproc_scheduler *,
                                         struct vcoproc_instance *);
-    
-
-
-
-
-
-
-
-
-
-
-
-
+This function takes a virtual coprocessor from the running state to the ready to be scheduled.
 
 3. Platform common code
 -----------------------
+Platform common code is placed in files:
+     xen/arch/arm/plat/common.c
+     xen/arch/arm/plat/common.h
+
+The common platform code provides variety of helpers for the platform code.
 
 4. Userspace tools
 ------------------
 
 **_TBD_**
 
-
-
 Shared coprocessor framework integration
 ========================================
+
+
 
 Shared coprocessor framework compilation time configuration
 ===========================================================
 
-Shared coprocessor framework runtime configuration
-==================================================
 
 Device tree bindings
 ====================
+Any device with the property "xen,coproc" set will be taken by the coprocessor
+sharing framework in case there is a correspondent platform support implementation.
+
+This device will be exposed to any domain which is configured to share it.
+
+Shared coprocessor framework runtime configuration
+==================================================
+
+Configuring domain to share the coprocessor
+-------------------------------------------
+Dom0 is configured to share the coprocessor via the Xen command line option __dom0_coprocs__.
+Coprocessor could be specified using alias or the full node path, f.e.:
+
+    bootargs = "dom0_mem=64M console=dtuart dom0_coprocs=coproc1,/soc/dsp@0x32004000,coproc3"
+
+DomU is configured to share a coprocessor using domain configuration file. It is done in a way close
+to the ARM passthrough configuration - with a partial device tree and additional configuration file options:
+    
+    device_tree = "/xen/images/domu.dtb"
+    coproc=[ "/soc/gpu1@0x35000000", "/soc/dsp2@0x32004000", "/soc/dsp1@0x32000000" ]
+    irqs=[48, 69, 71, 73, 75]
+
+Configuring scheduler
+---------------------
+Each shared coprocessor should be assigned a default scheduler on the system boot using device tree in a way **_TBD_**.
+
+During system operation each shared coprocessor scheduler should be configurable using tool **_TDB_**
+
+
+
+
 
 
 
