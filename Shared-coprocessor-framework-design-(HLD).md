@@ -43,21 +43,28 @@ This structure describes a virtual coprocessor which is an instantiation of a so
 
     void coproc_init(void);
 This is a shared coprocessor framework initialization function. This function parse device tree and register in a framework any coprocessor marked as `xen,coproc`, initializes those coprocessors platform code and required schedulers.
+There is no deinitialization function due to the fact that currently the framework is designed to be one time initialized without hot plug/unplug support.
 
     int coproc_register(struct coproc_device *);
 
 This is a function to register some particular coprocessor into the framework. This function should be called by platform specific code for registration.
-There is no unregister callback due to the fact that currently the framework is designed to be one time initialized without hot plug/unplug support.
+There is no unregister function due to the same reason as for initialization function above.
 
     int vcoproc_domain_init(struct domain *);
-This function initializes a per-domain vcoproc infrastructure.
+This function initializes a per-domain vcoproc infrastructure. 
+Due to the fact that list of coprocessors which need to be shared with domain is already present
+for dom0 this function also creates vcoprocs and attaches them to the it. 
 
     void vcoproc_domain_free(struct domain *);
 This function deinitializes a per-domain vcoproc infrastructure.
+All created and attached to this domain vcoprocs should be detached and destroyed here.
+
+    bool_t coproc_is_attached_to_domain(struct domain *, const char *path);
+This function checks if the vcoproc has been already created from the coprocessor pointed by device tree path and attached to this domain.
 
     int coproc_do_domctl(struct xen_domctl *, struct domain *,
                          XEN_GUEST_HANDLE_PARAM(xen_domctl_t));
-This function is a handler for a XEN_DOMCTL_attach_coproc. It does attach the vcoproc to the new DomU guest being created.
+This function is a handler for a XEN_DOMCTL_attach_coproc. It does create vcoproc and attach it to the new DomU guest being created.
 
     s_time_t vcoproc_context_switch(struct vcoproc_instance *,
                                     struct vcoproc_instance *);
@@ -65,7 +72,8 @@ This function is a generic context switch handler called by a generic scheduling
 Return value is a time to wait if the coprocessor can not unload currently running context. If 0 is returned, the context is switched successfully.
 
     int coproc_release_vcoprocs(struct domain *);
-This function deinitializes a per-domain vcoproc infrastructure.
+This function does the same work as vcoproc_domain_free function, but it is intended to be called when
+domain tries to relinquish its resources unlike the former that is called when domain destroys resources.
 
 2. Generic coprocessor scheduling code
 --------------------------------------
@@ -83,14 +91,14 @@ This structure presents the decision taken by the scheduling algorithm in terms 
 
     struct vcoproc_schedule_data { ... }
 
-This structure presents the generic scheduling data per each coproc.
+This structure presents the generic scheduling data per each physical coprocessor.
 
     struct vcoproc_scheduler { ... }
 
 This structure presents the particular scheduling algorithm with its operations and data. Generic scheduling code uses those operations in order to initialize/deinitialize algorithm, acquire a scheduling decision from it or provide it an information about a virtual coprocessor(s) state changes.
 
     struct vcoproc_scheduler *vcoproc_scheduler_init(struct coproc_device *);
-This function initializes a specified scheduler and associates it to a coprocessor.
+This function initializes a specified scheduler and associates it to a physical coprocessor.
 
     int vcoproc_scheduler_vcoproc_init(struct vcoproc_scheduler *,
                                        struct vcoproc_instance *);
@@ -106,7 +114,6 @@ This function is a generic scheduling interface which is used in case someone ne
     void vcoproc_sheduler_vcoproc_wake(struct vcoproc_scheduler *,
                                        struct vcoproc_instance *);
 This function takes a virtual coprocessor to the ready to be scheduled or running state. 
-
 
     void vcoproc_sheduler_vcoproc_sleep(struct vcoproc_scheduler *,
                                         struct vcoproc_instance *);
