@@ -51,9 +51,9 @@ This is a function to register some particular coprocessor into the framework. T
 There is no unregister function due to the same reason as for initialization function above.
 
     int vcoproc_domain_init(struct domain *);
-This function initializes a per-domain vcoproc infrastructure. 
+This function initializes a per-domain vcoproc infrastructure.
 Due to the fact that list of coprocessors which need to be shared with domain is already present
-for dom0 this function also creates vcoprocs and attaches them to the it. 
+for dom0 this function also creates vcoprocs and attaches them to it. 
 
     void vcoproc_domain_free(struct domain *);
 This function deinitializes a per-domain vcoproc infrastructure.
